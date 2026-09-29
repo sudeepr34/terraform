@@ -1,7 +1,7 @@
 resource "aws_instance" "terraform" {
   ami           = "ami-09c813fb71547fc4f"
   instance_type = var.environment == "dev" ? "t3.micro" : "t3.medium"
-  vpc_security_group_ids = [aws_security_group.allow-alll.id]
+  vpc_security_group_ids = [aws_security_group.allow_all.id]
 
   tags = {
     Name = "terraform"
@@ -9,7 +9,7 @@ resource "aws_instance" "terraform" {
   }
 }
 
-resource "aws_security_group" "allow-alll" {
+resource "aws_security_group" "allow_all" {
   name   = "allow"
 
   egress {
